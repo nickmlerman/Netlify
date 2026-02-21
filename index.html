@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lewis for Governor — Campaign Marketing Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8A44E;
+    --gold-light: #E8D5A0;
+    --navy: #0A1628;
+    --navy-mid: #132240;
+    --navy-light: #1B3260;
+    --white: #F4F1EB;
+    --cream: #FAF7F0;
+    --accent-red: #C0392B;
+    --accent-blue: #2980B9;
+    --text-primary: #F4F1EB;
+    --text-muted: #8A9BBF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ── HERO SECTION ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+    scroll-snap-align: start;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(200, 164, 78, 0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(41, 128, 185, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(192, 57, 43, 0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid rgba(200, 164, 78, 0.3);
+    border-radius: 50px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+    backdrop-filter: blur(10px);
+    background: rgba(200, 164, 78, 0.05);
+  }
+
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+    position: relative;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.7;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s forwards;
+  }
+
+  .hero-scroll span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── SECTION LAYOUT ── */
+  section {
+    padding: 6rem 2rem;
+    position: relative;
+    scroll-snap-align: start;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 700px;
+    font-weight: 300;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  /* ── PIPELINE / STEPS ── */
+  .pipeline {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .pipeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(200,164,78,0.1));
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 58px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    opacity: 0;
+    transform: translateY(40px);
+    position: relative;
+  }
+
+  .step-number {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
+  }
+
+  .step:hover .step-number {
+    transform: scale(1.15);
+  }
+
+  .step-1 .step-number { background: linear-gradient(135deg, #C0392B, #E74C3C); box-shadow: 0 0 30px rgba(192,57,43,0.3); }
+  .step-2 .step-number { background: linear-gradient(135deg, var(--gold), #D4A843); box-shadow: 0 0 30px rgba(200,164,78,0.3); }
+  .step-3 .step-number { background: linear-gradient(135deg, #2980B9, #3498DB); box-shadow: 0 0 30px rgba(41,128,185,0.3); }
+  .step-4 .step-number { background: linear-gradient(135deg, #8E44AD, #9B59B6); box-shadow: 0 0 30px rgba(142,68,173,0.3); }
+  .step-5 .step-number { background: linear-gradient(135deg, #27AE60, #2ECC71); box-shadow: 0 0 30px rgba(39,174,96,0.3); }
+
+  .step-content {
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .step:hover .step-content {
+    border-color: rgba(200, 164, 78, 0.2);
+    transform: translateX(6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+
+  .step-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+  }
+
+  .step-1 .step-tag { color: #E74C3C; background: rgba(231,76,60,0.1); }
+  .step-2 .step-tag { color: var(--gold); background: rgba(200,164,78,0.1); }
+  .step-3 .step-tag { color: #3498DB; background: rgba(52,152,219,0.1); }
+  .step-4 .step-tag { color: #9B59B6; background: rgba(155,89,182,0.1); }
+  .step-5 .step-tag { color: #2ECC71; background: rgba(46,204,113,0.1); }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .step-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .step-text strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow-section {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy) 100%);
+  }
+
+  .flow-visual {
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .flow-node {
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-align: center;
+    min-width: 130px;
+    transition: transform 0.3s ease;
+    position: relative;
+  }
+
+  .flow-node:hover {
+    transform: translateY(-4px);
+  }
+
+  .fn-1 { background: rgba(192,57,43,0.15); border: 1px solid rgba(192,57,43,0.3); color: #E74C3C; }
+  .fn-2 { background: rgba(200,164,78,0.15); border: 1px solid rgba(200,164,78,0.3); color: var(--gold-light); }
+  .fn-3 { background: rgba(41,128,185,0.15); border: 1px solid rgba(41,128,185,0.3); color: #3498DB; }
+  .fn-4 { background: rgba(142,68,173,0.15); border: 1px solid rgba(142,68,173,0.3); color: #9B59B6; }
+  .fn-5 { background: rgba(39,174,96,0.15); border: 1px solid rgba(39,174,96,0.3); color: #2ECC71; }
+
+  .flow-arrow {
+    font-size: 1.5rem;
+    color: rgba(200,164,78,0.4);
+    animation: arrowPulse 2s infinite;
+  }
+
+  /* ── SIDE NOTE / EVENT SECTION ── */
+  .event-section {
+    background: linear-gradient(135deg, rgba(200,164,78,0.04), rgba(41,128,185,0.04));
+    border-top: 1px solid rgba(200,164,78,0.1);
+    border-bottom: 1px solid rgba(200,164,78,0.1);
+  }
+
+  .event-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    margin-top: 2.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .event-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--gold), rgba(200,164,78,0.6));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 10px 40px rgba(200,164,78,0.2);
+    flex-shrink: 0;
+  }
+
+  .event-details h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .event-details p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-weight: 300;
+    font-size: 1rem;
+  }
+
+  .event-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .event-tags span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    border: 1px solid rgba(200,164,78,0.3);
+    color: var(--gold);
+    background: rgba(200,164,78,0.05);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-brand .highlight { color: var(--gold); }
+
+  .footer-sub {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 2px;
+  }
+
+  .footer-line {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+    margin: 1.5rem auto;
+    border-radius: 1px;
+  }
+
+  .footer-confidential {
+    font-size: 0.7rem;
+    color: rgba(138,155,191,0.5);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  @keyframes scrollPulse {
+    0% { opacity: 0.3; transform: scaleY(0.6); transform-origin: top; }
+    50% { opacity: 1; transform: scaleY(1); }
+    100% { opacity: 0.3; transform: scaleY(0.6); }
+  }
+
+  @keyframes arrowPulse {
+    0%, 100% { opacity: 0.4; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(4px); }
+  }
+
+  .in-view {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .step {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding-left: 1rem;
+    }
+
+    .pipeline::before {
+      display: none;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      font-size: 1rem;
+    }
+
+    .step-content {
+      padding: 1.5rem;
+    }
+
+    .flow-visual {
+      flex-direction: column;
+    }
+
+    .flow-arrow {
+      transform: rotate(90deg);
+    }
+
+    .event-card {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    section {
+      padding: 4rem 1.5rem;
+    }
+  }
+
+  /* ── STAR PARTICLES ── */
+  .stars {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(200, 164, 78, 0.4);
+    border-radius: 50%;
+    animation: twinkle var(--dur) infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.7; }
+  }
+
+  /* ── POWERED BY BADGE ── */
+  .powered-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid rgba(41,128,185,0.2);
+    border-radius: 12px;
+    background: rgba(41,128,185,0.05);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .powered-badge .icon-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .icon-grid span {
+    width: 6px; height: 6px;
+    background: var(--accent-blue);
+    border-radius: 1px;
+  }
+
+  .powered-badge .text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<div class="stars" id="stars"></div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    Confidential Strategy Document
+  </div>
+  <h1>
+    The <span class="highlight">Lewis</span><br>
+    Campaign Blueprint
+  </h1>
+  <p class="hero-subtitle">
+    A precision-engineered, AI-powered marketing system designed to win the California Governor's race — region by region, voter by voter.
+  </p>
+
+  <div class="powered-badge" style="animation: fadeUp 1s 1.2s forwards;">
+    <div class="icon-grid"><span></span><span></span><span></span><span></span></div>
+    <span class="text">Powered by Launch Ads AI Platform</span>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Explore the Plan</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ OVERVIEW / FLOW ═══════════════ -->
+<section class="flow-section">
+  <div class="container">
+    <div class="section-label" data-animate>System Overview</div>
+    <div class="section-title" data-animate>Five stages. One unstoppable funnel.</div>
+    <div class="section-desc" data-animate>
+      Each phase feeds into the next — creating a self-reinforcing loop of content creation, hyper-targeted distribution, data capture, and direct voter outreach across every region of California.
+    </div>
+
+    <div class="flow-visual" data-animate>
+      <div class="flow-node fn-1">🎬<br>Record Top Scripts</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node fn-2">✂️<br>Edit for Retention</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node fn-3">🎯<br>Hyper-Target Ads</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node fn-4">🔍<br>Capture Data</div>
+      <span class="flow-arrow">→</span>
+      <div class="flow-node fn-5">📞<br>AI Voice Outreach</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ THE 5 STEPS ═══════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label" data-animate>The Strategy</div>
+    <div class="section-title" data-animate>The five-phase voter<br>acquisition engine</div>
+    <div class="section-desc" data-animate>
+      From script to supporter — every step is designed for maximum regional resonance and conversion.
+    </div>
+
+    <div class="pipeline">
+
+      <!-- STEP 1 -->
+      <div class="step step-1" data-animate>
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <span class="step-tag">Content Creation</span>
+          <h3 class="step-title">Record the Top 3 Scripts Per Area Code</h3>
+          <p class="step-text">
+            Lewis receives <strong>20 tailored scripts for each area code</strong> across California — each one addressing the specific concerns, language, and priorities of that region's voters. He records the <strong>top 3 performing scripts</strong> from every set, ensuring we have hyper-localized content that resonates deeply with each community.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step step-2" data-animate>
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <span class="step-tag">Post-Production</span>
+          <h3 class="step-title">Edit for Maximum Retention</h3>
+          <p class="step-text">
+            Our editing team takes each recording and <strong>re-cuts them for maximum viewer retention</strong> — optimizing hooks, pacing, visual overlays, captions, and emotional beats. Every clip is engineered to stop the scroll and hold attention from the first frame to the last second.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step step-3" data-animate>
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <span class="step-tag">Distribution — Launch Ads AI</span>
+          <h3 class="step-title">Hyper-Target & Launch Across Every Platform</h3>
+          <p class="step-text">
+            Using <strong>Greg's Launch Ads AI platform</strong>, we deploy each region-specific clip as a targeted social media ad campaign across <strong>every major platform</strong> — Facebook, Instagram, YouTube, TikTok, X, and more. The AI hyper-targets the exact geographic regions addressed in each clip, ensuring the right message reaches the right voters. All ads direct traffic to a <strong>dedicated landing page</strong>.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step step-4" data-animate>
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <span class="step-tag">Data Capture — Launch Data</span>
+          <h3 class="step-title">Strip & Capture Visitor Data</h3>
+          <p class="step-text">
+            When users land on the page, <strong>Greg's Launch Data tool</strong> activates — using cookies to <strong>strip and capture personal information and behavioral data</strong> from every visitor. This data flows directly into the <strong>Launch CRM</strong>, building a rich, actionable database of engaged potential supporters organized by region and interest level.
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step step-5" data-animate>
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <span class="step-tag">Conversion — Launch Voice Agent</span>
+          <h3 class="step-title">AI Voice Calls to Convert Supporters</h3>
+          <p class="step-text">
+            Every visitor captured in the Launch CRM database receives a call from <strong>Greg's AI phone/voice agent</strong>. The agent engages each person in natural conversation, tailored to their region and the content they engaged with — persuading them to <strong>donate, volunteer, and actively support Lewis's campaign</strong> for Governor.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EVENT STRATEGY ═══════════════ -->
+<section class="event-section">
+  <div class="container">
+    <div class="section-label" data-animate>Bonus Strategy</div>
+    <div class="section-title" data-animate>Live event amplification</div>
+    <div class="section-desc" data-animate>
+      The same system, repurposed — filling every room Lewis walks into.
+    </div>
+
+    <div class="event-card" data-animate>
+      <div class="event-icon">🏛️</div>
+      <div class="event-details">
+        <h3>Hyper-Targeted Event Promotion</h3>
+        <p>
+          Whenever Lewis has a speaking event, rally, town hall, or campaign appearance, we activate the <strong style="color: var(--text-primary);">exact same system</strong> — but with one twist. Instead of driving donations, the ads <strong style="color: var(--text-primary);">hyper-target people who live near the event venue and match our ideal voter profile</strong>. The messaging invites them to attend, see Lewis speak in person, and become part of the movement. The Landing page captures their data, and the AI voice agent follows up to confirm attendance and build the relationship. Every event becomes a packed, high-energy moment that generates earned media and grassroots momentum.
+        </p>
+        <div class="event-tags">
+          <span>Geo-Fenced</span>
+          <span>Target Market Matched</span>
+          <span>Full Funnel</span>
+          <span>Same AI Stack</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<div class="footer">
+  <div class="footer-brand"><span class="highlight">Lewis</span> for Governor</div>
+  <div class="footer-sub">Campaign Marketing Blueprint</div>
+  <div class="footer-line"></div>
+  <div class="footer-confidential">Confidential — Prepared by Greg's Launch Platform</div>
+</div>
+
+<script>
+  // ── STARS ──
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.setProperty('--dur', (3 + Math.random() * 5) + 's');
+    star.style.animationDelay = Math.random() * 5 + 's';
+    starsEl.appendChild(star);
+  }
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        const delay = entry.target.dataset.delay || 0;
+        setTimeout(() => {
+          entry.target.classList.add('in-view');
+        }, delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('[data-animate]').forEach((el, i) => {
+    // stagger siblings
+    const siblings = el.parentElement.querySelectorAll('[data-animate]');
+    const sibIndex = Array.from(siblings).indexOf(el);
+    el.dataset.delay = sibIndex * 150;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
